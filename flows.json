@@ -1,10 +1,183 @@
 [
     {
-        "id": "6e32bfa26999928f",
+        "id": "4be9135c52cf40f9",
         "type": "tab",
         "label": "GUI",
         "disabled": false,
         "info": "",
         "env": []
+    },
+    {
+        "id": "b83fc0abd902889f",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "5cce8f87c19e3623",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "82e584466442018a",
+        "type": "ui-page",
+        "name": "Homepage",
+        "ui": "b83fc0abd902889f",
+        "path": "/home",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "5cce8f87c19e3623",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "d9f4a9ca6e2e69ea",
+        "type": "ui-group",
+        "name": "Pages",
+        "page": "82e584466442018a",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": true,
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "9cb643d2f4d9a3c0",
+        "type": "ui-page",
+        "name": "Mode selection",
+        "ui": "b83fc0abd902889f",
+        "path": "/modes",
+        "icon": "esp32_navbar.svg",
+        "layout": "grid",
+        "theme": "5cce8f87c19e3623",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "f77a3ac5bd774188",
+        "type": "ui-group",
+        "name": "modes selection group",
+        "page": "9cb643d2f4d9a3c0",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "069cd18a4d1b6b26",
+        "type": "ui-template",
+        "z": "4be9135c52cf40f9",
+        "group": "d9f4a9ca6e2e69ea",
+        "page": "",
+        "ui": "",
+        "name": "Pages links",
+        "order": 1,
+        "width": 12,
+        "height": 0,
+        "head": "",
+        "format": "<style>\n    .homepage-container {\n        width: 100%;\n        max-width: 800px;\n        margin: 0 auto;\n        text-align: center;\n        padding: 20px;\n    }\n\n    /* Stack cards vertically */\n    .homepage-links {\n        display: flex;\n        flex-direction: column;\n        /* 👈 this stacks them vertically */\n        align-items: center;\n        /* centers the cards horizontally */\n        gap: 25px;\n        /* space between cards */\n        padding: 30px 0;\n    }\n\n    /* Card appearance */\n    .link-card {\n        text-decoration: none;\n        display: flex;\n        align-items: center;\n        justify-content: flex-start;\n        width: 100%;\n        max-width: 500px;\n        padding: 15px 25px;\n        background-color: #f0f0f0;\n        color: #333;\n        border-radius: 8px;\n        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n        transition: transform 0.2s, box-shadow 0.2s;\n    }\n\n    .link-card:hover {\n        background-color: #e5e5e5;\n        transform: translateY(-3px);\n        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);\n    }\n\n    /* Image & text */\n    .link-card-icon {\n        width: 50px;\n        height: 50px;\n        margin-right: 20px;\n        object-fit: contain;\n        border-radius: 5px;\n    }\n\n    .link-card-text {\n        font-size: 1.3em;\n        font-weight: bold;\n    }\n</style>\n\n<div class=\"homepage-container\">\n    <h1 style=\"font-size: 50px\">Welcome to the Dashboard</h1>\n    <h2>Please select an action.</h2>\n\n    <div class=\"homepage-links\">\n        <a href=\"./modes\" class=\"link-card\">\n            <img src=\"YOUR_IMAGE_URL_FOR_PAGE1.png\" alt=\"Page 1 Icon\" class=\"link-card-icon\">\n            <span class=\"link-card-text\">Change the ESP32 operative mode</span>\n        </a>\n\n        <a href=\"./page2\" class=\"link-card\">\n            <img src=\"YOUR_IMAGE_URL_FOR_PAGE2.png\" alt=\"Page 2 Icon\" class=\"link-card-icon\">\n            <span class=\"link-card-text\">View statistics about </span>\n        </a>\n    </div>\n</div>\n\n<footer style=\"text-align: center; font-size: 0.8em; color: #777; margin-top: 2em;\">\n    ESP32 navbar icon by\n    <a href=\"https://thenounproject.com/creator/abdeljabbar.elassali\" target=\"_blank\" rel=\"noopener noreferrer\">ELASSALI Abdeljabbar</a>,\n    from <a href=\"https://thenounproject.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Noun Project</a>,\n    used under <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\"\n        rel=\"license noopener noreferrer\">CC BY 3.0</a>.\n</footer>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 210,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bbe46aa78bbac494",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Homepage structure",
+        "info": "Html to design the homepage with links to other pages",
+        "x": 230,
+        "y": 80,
+        "wires": []
     }
 ]
