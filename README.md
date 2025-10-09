@@ -1,7 +1,4 @@
 progetto_iot_node_red
 =====================
-
-### About
-
-This is your project's README.md file. It helps users understand what your
-project does, how to use it and anything else they may need to know.
+# Preliminaries operations
+In order to render the correct node-red dashboard interface, you need to add an httpStatic entry with root equal to "/imgs/".
