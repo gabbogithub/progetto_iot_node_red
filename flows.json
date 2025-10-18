@@ -124,8 +124,8 @@
         "name": "modes selection group",
         "page": "9cb643d2f4d9a3c0",
         "width": 6,
-        "height": 1,
-        "order": 1,
+        "height": "3",
+        "order": 2,
         "showTitle": false,
         "className": "",
         "visible": "true",
@@ -169,25 +169,6 @@
         "disabled": "false"
     },
     {
-        "id": "94d46c2dd45f26f5",
-        "type": "ui-theme",
-        "name": "ui-base.label.theme 2",
-        "colors": {
-            "surface": "#ffffff",
-            "primary": "#0094CE",
-            "bgPage": "#eeeeee",
-            "groupBg": "#ffffff",
-            "groupOutline": "#cccccc"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
         "id": "5de3c6fda1f3ab96",
         "type": "ui-group",
         "name": "Pages group",
@@ -202,6 +183,137 @@
         "groupType": "default"
     },
     {
+        "id": "e2ad5d4094c0bc8f",
+        "type": "mqtt-broker",
+        "name": "Mosquitto broker",
+        "broker": "10.42.0.1",
+        "port": 1883,
+        "clientid": "node-red",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": false,
+        "autoUnsubscribe": false,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "53ec62efbb22944a",
+        "type": "ui-group",
+        "name": "Mode display",
+        "page": "9cb643d2f4d9a3c0",
+        "width": 6,
+        "height": "3",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "84e867495d741286",
+        "type": "ui-page",
+        "name": "Snapshot request",
+        "ui": "b83fc0abd902889f",
+        "path": "/snapshot-request",
+        "icon": "camera",
+        "layout": "grid",
+        "theme": "5cce8f87c19e3623",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "256fde62ec13d2a9",
+        "type": "ui-group",
+        "name": "Snapshot request group",
+        "page": "84e867495d741286",
+        "width": "14",
+        "height": "2",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "420aa1bdf19a1731",
+        "type": "ui-page",
+        "name": "Streaming",
+        "ui": "b83fc0abd902889f",
+        "path": "/streaming",
+        "icon": "video",
+        "layout": "grid",
+        "theme": "5cce8f87c19e3623",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 5,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
         "id": "069cd18a4d1b6b26",
         "type": "ui-template",
         "z": "4be9135c52cf40f9",
@@ -213,14 +325,14 @@
         "width": "0",
         "height": "0",
         "head": "",
-        "format": "<style>\n/* ====== Base Layout ====== */\n.homepage-container {\n  width: 100%;\n  max-width: none; /* or a higher value */\n  margin: 0 auto;\n  text-align: center;\n  padding: 40px 20px;\n  font-family: \"JetBrains Mono\", \"Roboto Mono\", monospace;\n  position: relative;\n  overflow: hidden;\n  border-radius: 12px;\n  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));\n  background-size: 200% 200%;\n  animation: shiftBg 10s ease infinite;\n  color: var(--text-color);\n}\n\n/* Subtle grid overlay */\n.homepage-container::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),\n                    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);\n  background-size: 40px 40px;\n  z-index: 0;\n}\n\n/* ====== Titles ====== */\n.homepage-container h1 {\n  font-size: 2.6em;\n  letter-spacing: 1px;\n  color: var(--accent);\n  text-shadow: 0 0 8px var(--accent-glow);\n  margin-bottom: 10px;\n  position: relative;\n  z-index: 1;\n}\n\n.homepage-container h1::after {\n  content: \"\";\n  display: block;\n  width: 100px;\n  height: 3px;\n  margin: 14px auto;\n  background: linear-gradient(90deg, transparent, var(--accent), transparent);\n  border-radius: 2px;\n}\n\n.homepage-container h2 {\n  font-size: 1.2em;\n  color: var(--subtext);\n  margin-bottom: 40px;\n  font-weight: 400;\n  position: relative;\n  z-index: 1;\n}\n\n/* ====== Links Layout ====== */\n.homepage-links {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 25px;\n  position: relative;\n  z-index: 1;\n}\n\n.homepage-container:hover {\nanimation-play-state: paused;\n}\n\n/* ====== Card ====== */\n.link-card {\n  text-decoration: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  max-width: 550px;\n  padding: 18px 28px;\n  background: var(--card-bg);\n  color: var(--text-color);\n  border-radius: 12px;\n  border: 1px solid var(--card-border);\n  box-shadow: 0 0 15px var(--card-shadow);\n  transition: all 0.3s ease;\n  backdrop-filter: blur(4px);\n}\n\n.link-card:hover {\n  transform: translateY(-6px);\n  border-color: var(--accent);\n  box-shadow: 0 0 15px var(--accent-shadow);\n  background: var(--card-hover);\n}\n\n/* ====== Icon ====== */\n.link-card-icon {\n  width: 56px;\n  height: 56px;\n  margin-right: 20px;\n  object-fit: contain;\n  border-radius: 8px;\n  background: linear-gradient(135deg, var(--accent), var(--accent-alt));\n  padding: 8px;\n  box-shadow: 0 0 10px var(--accent-shadow);\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n\n.link-card:hover .link-card-icon {\n  transform: scale(1.1) rotate(4deg);\n  box-shadow: 0 0 18px var(--accent-glow);\n}\n\n/* ====== Text ====== */\n.link-card-text {\n  font-size: 1.1em;\n  font-weight: 600;\n  letter-spacing: 0.5px;\n  text-align: left;\n}\n\n/* ====== Background Animation ====== */\n@keyframes shiftBg {\n  0%, 100% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n}\n\n/* ====== Responsive ====== */\n@media (max-width: 600px) {\n  .link-card {\n    flex-direction: column;\n    text-align: center;\n    padding: 20px;\n  }\n  .link-card-icon {\n    margin: 0 0 12px 0;\n  }\n}\n\n/* ====== Light / Dark Theme Variables ====== */\n:root {\n  --accent: #00b7ff;\n  --accent-alt: #0077ff;\n  --accent-glow: rgba(0, 183, 255, 0.5);\n  --accent-shadow: rgba(0, 183, 255, 0.3);\n  --text-color: #e0e0e0;\n  --subtext: #aaa;\n  --grid-color: rgba(255, 255, 255, 0.03);\n  --bg1: #0a0c10;\n  --bg2: #101820;\n  --bg3: #0a0c10;\n  --card-bg: rgba(20, 25, 35, 0.9);\n  --card-border: rgba(0, 234, 255, 0.15);\n  --card-shadow: rgba(0, 234, 255, 0.05);\n  --card-hover: rgba(20, 30, 40, 0.95);\n}\n\n@media (prefers-color-scheme: light) {\n  :root {\n    --accent: #0078ff;\n    --accent-alt: #00b7ff;\n    --accent-glow: rgba(0, 120, 255, 0.4);\n    --accent-shadow: rgba(0, 120, 255, 0.25);\n    --text-color: #222;\n    --subtext: #555;\n    --grid-color: rgba(0, 0, 0, 0.03);\n    --bg1: #f7faff;\n    --bg2: #e7f2ff;\n    --bg3: #f7faff;\n    --card-bg: rgba(255, 255, 255, 0.9);\n    --card-border: rgba(0, 120, 255, 0.2);\n    --card-shadow: rgba(0, 120, 255, 0.05);\n    --card-hover: rgba(245, 250, 255, 0.95);\n  }\n}\n</style>\n\n<div class=\"homepage-container\">\n  <h1>ESP32 Control Dashboard</h1>\n  <h2>Select an action</h2>\n\n  <div class=\"homepage-links\">\n    <a href=\"./modes\" class=\"link-card\">\n      <img src=\"/imgs/esp32_dashboard.svg\" alt=\"ESP32 Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">Change ESP32 Operative Mode</span>\n    </a>\n\n    <a href=\"./statistics\" class=\"link-card\">\n      <img src=\"/imgs/statistics_dashboard.svg\" alt=\"Statistics Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">View Intrusion Statistics</span>\n    </a>\n  </div>\n</div>\n",
+        "format": "<style>\n/* ====== Base Layout ====== */\n.homepage-container {\n  width: 100%;\n  max-width: none; /* or a higher value */\n  margin: 0 auto;\n  text-align: center;\n  padding: 40px 20px;\n  font-family: \"JetBrains Mono\", \"Roboto Mono\", monospace;\n  position: relative;\n  overflow: hidden;\n  border-radius: 12px;\n  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));\n  background-size: 200% 200%;\n  animation: shiftBg 10s ease infinite;\n  color: var(--text-color);\n}\n\n/* Subtle grid overlay */\n.homepage-container::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),\n                    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);\n  background-size: 40px 40px;\n  z-index: 0;\n}\n\n/* ====== Titles ====== */\n.homepage-container h1 {\n  font-size: 2.6em;\n  letter-spacing: 1px;\n  color: var(--accent);\n  text-shadow: 0 0 8px var(--accent-glow);\n  margin-bottom: 10px;\n  position: relative;\n  z-index: 1;\n}\n\n.homepage-container h1::after {\n  content: \"\";\n  display: block;\n  width: 100px;\n  height: 3px;\n  margin: 14px auto;\n  background: linear-gradient(90deg, transparent, var(--accent), transparent);\n  border-radius: 2px;\n}\n\n.homepage-container h2 {\n  font-size: 1.2em;\n  color: var(--subtext);\n  margin-bottom: 40px;\n  font-weight: 400;\n  position: relative;\n  z-index: 1;\n}\n\n/* ====== Links Layout ====== */\n.homepage-links {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 25px;\n  position: relative;\n  z-index: 1;\n}\n\n.homepage-container:hover {\nanimation-play-state: paused;\n}\n\n/* ====== Card ====== */\n.link-card {\n  text-decoration: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  max-width: 550px;\n  padding: 18px 28px;\n  background: var(--card-bg);\n  color: var(--text-color);\n  border-radius: 12px;\n  border: 1px solid var(--card-border);\n  box-shadow: 0 0 15px var(--card-shadow);\n  transition: all 0.3s ease;\n  backdrop-filter: blur(4px);\n}\n\n.link-card:hover {\n  transform: translateY(-6px);\n  border-color: var(--accent);\n  box-shadow: 0 0 15px var(--accent-shadow);\n  background: var(--card-hover);\n}\n\n/* ====== Icon ====== */\n.link-card-icon {\n  width: 56px;\n  height: 56px;\n  margin-right: 20px;\n  object-fit: contain;\n  border-radius: 8px;\n  background: linear-gradient(135deg, var(--accent), var(--accent-alt));\n  padding: 8px;\n  box-shadow: 0 0 10px var(--accent-shadow);\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n\n.link-card:hover .link-card-icon {\n  transform: scale(1.1) rotate(4deg);\n  box-shadow: 0 0 18px var(--accent-glow);\n}\n\n/* ====== Text ====== */\n.link-card-text {\n  font-size: 1.1em;\n  font-weight: 600;\n  letter-spacing: 0.5px;\n  text-align: left;\n}\n\n/* ====== Background Animation ====== */\n@keyframes shiftBg {\n  0%, 100% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n}\n\n/* ====== Responsive ====== */\n@media (max-width: 600px) {\n  .link-card {\n    flex-direction: column;\n    text-align: center;\n    padding: 20px;\n  }\n  .link-card-icon {\n    margin: 0 0 12px 0;\n  }\n}\n\n/* ====== Light / Dark Theme Variables ====== */\n:root {\n  --accent: #00b7ff;\n  --accent-alt: #0077ff;\n  --accent-glow: rgba(0, 183, 255, 0.5);\n  --accent-shadow: rgba(0, 183, 255, 0.3);\n  --text-color: #e0e0e0;\n  --subtext: #aaa;\n  --grid-color: rgba(255, 255, 255, 0.03);\n  --bg1: #0a0c10;\n  --bg2: #101820;\n  --bg3: #0a0c10;\n  --card-bg: rgba(20, 25, 35, 0.9);\n  --card-border: rgba(0, 234, 255, 0.15);\n  --card-shadow: rgba(0, 234, 255, 0.05);\n  --card-hover: rgba(20, 30, 40, 0.95);\n}\n\n@media (prefers-color-scheme: light) {\n  :root {\n    --accent: #0078ff;\n    --accent-alt: #00b7ff;\n    --accent-glow: rgba(0, 120, 255, 0.4);\n    --accent-shadow: rgba(0, 120, 255, 0.25);\n    --text-color: #222;\n    --subtext: #555;\n    --grid-color: rgba(0, 0, 0, 0.03);\n    --bg1: #f7faff;\n    --bg2: #e7f2ff;\n    --bg3: #f7faff;\n    --card-bg: rgba(255, 255, 255, 0.9);\n    --card-border: rgba(0, 120, 255, 0.2);\n    --card-shadow: rgba(0, 120, 255, 0.05);\n    --card-hover: rgba(245, 250, 255, 0.95);\n  }\n}\n</style>\n\n<div class=\"homepage-container\">\n  <h1>ESP32 Control Dashboard</h1>\n  <h2>Select an action</h2>\n\n  <div class=\"homepage-links\">\n    <a href=\"./modes\" class=\"link-card\">\n      <img src=\"/imgs/esp32_dashboard.svg\" alt=\"ESP32 Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">Change ESP32 operative mode</span>\n    </a>\n\n    <a href=\"./statistics\" class=\"link-card\">\n      <img src=\"/imgs/statistics_dashboard.svg\" alt=\"Statistics Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">View intrusion statistics</span>\n    </a>\n\n    <a href=\"./snapshot-request\" class=\"link-card\">\n      <img src=\"/imgs/snapshot_request.svg\" alt=\"Snapshot-request Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">Take a snapshot</span>\n    </a>\n\n    <a href=\"./streaming\" class=\"link-card\">\n      <img src=\"/imgs/streaming.svg\" alt=\"Streaming Icon\" class=\"link-card-icon\">\n      <span class=\"link-card-text\">Watch the livestream</span>\n    </a>\n  </div>\n</div>\n",
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 210,
-        "y": 120,
+        "x": 110,
+        "y": 80,
         "wires": [
             []
         ]
@@ -230,9 +342,728 @@
         "type": "comment",
         "z": "4be9135c52cf40f9",
         "name": "Homepage structure",
-        "info": "Html to design the homepage with links to other pages",
-        "x": 230,
-        "y": 80,
+        "info": "Html to design the homepage with links to other pages.",
+        "x": 130,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "09b6b57939e85a5e",
+        "type": "ui-radio-group",
+        "z": "4be9135c52cf40f9",
+        "group": "f77a3ac5bd774188",
+        "name": "Radio mode selection",
+        "label": "Select the ESP32 operative mode:",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "columns": "4",
+        "passthru": false,
+        "options": [
+            {
+                "label": "Detection",
+                "value": "detection",
+                "type": "str"
+            },
+            {
+                "label": "Streaming",
+                "value": "streaming",
+                "type": "str"
+            },
+            {
+                "label": "Idle",
+                "value": "idle",
+                "type": "str"
+            },
+            {
+                "label": "Sleep",
+                "value": "sleep",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 680,
+        "y": 380,
+        "wires": [
+            [
+                "33fdf1a264552e28"
+            ]
+        ]
+    },
+    {
+        "id": "33fdf1a264552e28",
+        "type": "mqtt out",
+        "z": "4be9135c52cf40f9",
+        "name": "MQTT mode request",
+        "topic": "esp32/state/request",
+        "qos": "2",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "e2ad5d4094c0bc8f",
+        "x": 940,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "cf088a92fa8ffb66",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "MQTT current mode",
+        "topic": "esp32/state/current",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "7f7b4bbae0ddb863",
+                "707d108ec5b9115d",
+                "481c58d03618d3ba"
+            ]
+        ]
+    },
+    {
+        "id": "481c58d03618d3ba",
+        "type": "change",
+        "z": "4be9135c52cf40f9",
+        "name": "Current Mode",
+        "rules": [
+            {
+                "t": "set",
+                "p": "current_mode",
+                "pt": "flow",
+                "to": "payload.state",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 180,
+        "wires": [
+            [
+                "b20b1e684d09e3d6"
+            ]
+        ]
+    },
+    {
+        "id": "b20b1e684d09e3d6",
+        "type": "ui-text",
+        "z": "4be9135c52cf40f9",
+        "group": "53ec62efbb22944a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Display mode",
+        "label": "Current mode",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": true,
+        "font": "Verdana,Verdana,Geneva,sans-serif",
+        "fontSize": "30",
+        "color": "#009dff",
+        "wrapText": false,
+        "className": "",
+        "value": "current_mode",
+        "valueType": "flow",
+        "x": 660,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "6e6e0a8375d94fa4",
+        "type": "ui-notification",
+        "z": "4be9135c52cf40f9",
+        "ui": "b83fc0abd902889f",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": true,
+        "className": "",
+        "name": "Mode change notification",
+        "x": 950,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ebade19105ba3ff1",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Mode change template",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>Mode changed</h1>\n<h2>New mode is {{payload.state}}</h2>",
+        "output": "str",
+        "x": 680,
+        "y": 240,
+        "wires": [
+            [
+                "6e6e0a8375d94fa4"
+            ]
+        ]
+    },
+    {
+        "id": "7f7b4bbae0ddb863",
+        "type": "switch",
+        "z": "4be9135c52cf40f9",
+        "name": "Changed routing",
+        "property": "payload.changed",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "false"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 430,
+        "y": 280,
+        "wires": [
+            [
+                "ebade19105ba3ff1"
+            ],
+            [
+                "1b3fcba090fbae91"
+            ]
+        ]
+    },
+    {
+        "id": "1b3fcba090fbae91",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Mode change refused",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>Your mode change request was refused!</h1>",
+        "output": "str",
+        "x": 680,
+        "y": 320,
+        "wires": [
+            [
+                "6e6e0a8375d94fa4"
+            ]
+        ]
+    },
+    {
+        "id": "707d108ec5b9115d",
+        "type": "change",
+        "z": "4be9135c52cf40f9",
+        "name": "Extract state",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.state",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 380,
+        "wires": [
+            [
+                "09b6b57939e85a5e"
+            ]
+        ]
+    },
+    {
+        "id": "aff6fd56d444afef",
+        "type": "http in",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot server",
+        "url": "/snapshot",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 120,
+        "y": 880,
+        "wires": [
+            [
+                "4843219983ccdf50",
+                "ec84992a025efc05",
+                "157e11712a22e2aa"
+            ]
+        ]
+    },
+    {
+        "id": "d87da41ee3afd1d9",
+        "type": "http response",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 690,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "4843219983ccdf50",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Response payload and status code",
+        "func": "// Check if I received something\nif (msg.payload) {\n    \n    // --- Success Response ---\n    // Set the status code to 201 (Created)\n    msg.statusCode = 201; \n    \n    // Set the response payload (body)\n    msg.payload = {\n        status: \"success\",\n        message: \"Image uploaded successfully!\"\n    };\n\n} else {\n    \n    // --- Error Response ---\n    // Set the status code to 400 (Bad Request)\n    msg.statusCode = 400;\n    \n    // Set the response payload (body)\n    msg.payload = {\n        status: \"error\",\n        message: \"No payload received.\"\n    };\n}\n\n// Return the modified msg, which will be sent by the 'http response' node\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 800,
+        "wires": [
+            [
+                "d87da41ee3afd1d9"
+            ]
+        ]
+    },
+    {
+        "id": "a79887bc9b270be8",
+        "type": "ui-button",
+        "z": "4be9135c52cf40f9",
+        "group": "256fde62ec13d2a9",
+        "name": "Snapshot request button",
+        "label": "Take a snasphot",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "get",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 620,
+        "wires": [
+            [
+                "bfbb8dbcd2e7c658"
+            ]
+        ]
+    },
+    {
+        "id": "bfbb8dbcd2e7c658",
+        "type": "mqtt out",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot request",
+        "topic": "esp32/snapshot/request",
+        "qos": "2",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "e2ad5d4094c0bc8f",
+        "x": 410,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "cb49ed8bc6ab8425",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "State request response",
+        "topic": "esp32/state/response",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 460,
+        "wires": [
+            [
+                "29cd9b95dfde912c"
+            ]
+        ]
+    },
+    {
+        "id": "501732059bd23fae",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "State reponse notification template",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>{{payload}}</h1>",
+        "output": "str",
+        "x": 720,
+        "y": 460,
+        "wires": [
+            [
+                "644e81f34d14eaa1"
+            ]
+        ]
+    },
+    {
+        "id": "29cd9b95dfde912c",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set notification payload",
+        "func": "switch (msg.payload.status) {\n    case \"busy\":\n        msg.payload = \"State change request could not be issued (queue full)\";\n        break;\n\n    case \"accepted\":\n        msg.payload = \"State change request successfully issued\";\n        break;\n\n    default:\n        msg.payload = `Unknown response: ${msg.payload.status}`;\n        break;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 460,
+        "wires": [
+            [
+                "501732059bd23fae"
+            ]
+        ]
+    },
+    {
+        "id": "644e81f34d14eaa1",
+        "type": "ui-notification",
+        "z": "4be9135c52cf40f9",
+        "ui": "b83fc0abd902889f",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": true,
+        "className": "",
+        "name": "State response notification",
+        "x": 1040,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "675ead5cd2b144d4",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot request response",
+        "topic": "esp32/snapshot/response",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 680,
+        "wires": [
+            [
+                "62d590965c83215b"
+            ]
+        ]
+    },
+    {
+        "id": "38196d914a81185e",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot reponse notification template",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>{{payload}}</h1>",
+        "output": "str",
+        "x": 750,
+        "y": 680,
+        "wires": [
+            [
+                "6541e0124fe84525"
+            ]
+        ]
+    },
+    {
+        "id": "62d590965c83215b",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set notification payload",
+        "func": "switch (msg.payload.status) {\n    case \"busy\":\n        msg.payload = \"Snapshot request could not be issued (queue full)\";\n        break;\n\n    case \"accepted\":\n        msg.payload = \"Snapshot request successfully issued\";\n        break;\n\n    default:\n        msg.payload = `Unknown response: ${msg.payload.status}`;\n        break;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 680,
+        "wires": [
+            [
+                "38196d914a81185e"
+            ]
+        ]
+    },
+    {
+        "id": "6541e0124fe84525",
+        "type": "ui-notification",
+        "z": "4be9135c52cf40f9",
+        "ui": "b83fc0abd902889f",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": true,
+        "className": "",
+        "name": "Snapshot response notification",
+        "x": 1090,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "92c3990bf6d69e9d",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot request outcome",
+        "topic": "esp32/snapshot/outcome",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 740,
+        "wires": [
+            [
+                "98d1a2d0611f04fd"
+            ]
+        ]
+    },
+    {
+        "id": "21c02c241198a2e7",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot reponse notification template",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>{{payload}}</h1>",
+        "output": "str",
+        "x": 750,
+        "y": 740,
+        "wires": [
+            [
+                "2bedf50af56c8277"
+            ]
+        ]
+    },
+    {
+        "id": "98d1a2d0611f04fd",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set notification payload",
+        "func": "switch (msg.payload.status) {\n    case \"done\":\n        msg.payload = \"Snapshot done and sent.\";\n        break;\n\n    case \"error\":\n        msg.payload = `Error while executing the request: ${msg.payload.reason}`;\n        break;\n\n    default:\n        msg.payload = `Unknown response: ${msg.payload.status}`;\n        break;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 740,
+        "wires": [
+            [
+                "21c02c241198a2e7"
+            ]
+        ]
+    },
+    {
+        "id": "2bedf50af56c8277",
+        "type": "ui-notification",
+        "z": "4be9135c52cf40f9",
+        "ui": "b83fc0abd902889f",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": true,
+        "className": "",
+        "name": "Snapshot outcome notification",
+        "x": 1090,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "55c2da74883ec3ea",
+        "type": "file",
+        "z": "4be9135c52cf40f9",
+        "name": "Save snapshot to file",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 700,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ec84992a025efc05",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set filename",
+        "func": "let now = new Date();\n\nlet pad = n => n.toString().padStart(2, '0');\nlet timestamp = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;\n\nmsg.filename = `snapshots/${timestamp}.jpg`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 880,
+        "wires": [
+            [
+                "55c2da74883ec3ea"
+            ]
+        ]
+    },
+    {
+        "id": "8349b6c73b5dada0",
+        "type": "ui-template",
+        "z": "4be9135c52cf40f9",
+        "group": "256fde62ec13d2a9",
+        "page": "",
+        "ui": "",
+        "name": "Acquired snapshot",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"\n        display: flex;\n        justify-content: center; /* Centers horizontally */\n        align-items: center; /* Centers vertically (if the widget has height) */\n        width: 100%;\n        height: 100%;\n    \">\n        <img :src=\"msg.payload\" style=\"max-width: 100%; height: auto;\">\n    </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 690,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "157e11712a22e2aa",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Buffer to B64 converter",
+        "func": "let base64 = msg.payload.toString('base64');\nmsg.payload = \"data:image/jpeg;base64,\" + base64;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 960,
+        "wires": [
+            [
+                "8349b6c73b5dada0"
+            ]
+        ]
+    },
+    {
+        "id": "b7eedb9b7c73dda6",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Mode change",
+        "info": "",
+        "x": 110,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "0d5db63be9ae756a",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot",
+        "info": "",
+        "x": 100,
+        "y": 580,
         "wires": []
     }
 ]
