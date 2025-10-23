@@ -330,13 +330,24 @@
         "group": "53ec62efbb22944a",
         "name": "spacer",
         "tooltip": "",
-        "order": 4,
+        "order": 6,
         "width": 1,
         "height": 1,
         "className": ""
     },
     {
         "id": "93d39e080d5bd467",
+        "type": "ui-spacer",
+        "group": "53ec62efbb22944a",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 4,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "37b56486e9d1a846",
         "type": "ui-spacer",
         "group": "53ec62efbb22944a",
         "name": "spacer",
@@ -470,7 +481,7 @@
         "type": "ui-text",
         "z": "4be9135c52cf40f9",
         "group": "53ec62efbb22944a",
-        "order": 3,
+        "order": 5,
         "width": 0,
         "height": 0,
         "name": "Display mode",
@@ -619,7 +630,7 @@
         "skipBodyParsing": false,
         "swaggerDoc": "",
         "x": 100,
-        "y": 1280,
+        "y": 1420,
         "wires": [
             [
                 "4843219983ccdf50",
@@ -636,7 +647,7 @@
         "statusCode": "200",
         "headers": {},
         "x": 670,
-        "y": 1200,
+        "y": 1340,
         "wires": []
     },
     {
@@ -652,7 +663,7 @@
         "finalize": "",
         "libs": [],
         "x": 380,
-        "y": 1200,
+        "y": 1340,
         "wires": [
             [
                 "d87da41ee3afd1d9"
@@ -691,7 +702,7 @@
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
         "x": 130,
-        "y": 1080,
+        "y": 1220,
         "wires": [
             [
                 "bfbb8dbcd2e7c658"
@@ -713,7 +724,7 @@
         "expiry": "",
         "broker": "e2ad5d4094c0bc8f",
         "x": 390,
-        "y": 1080,
+        "y": 1220,
         "wires": []
     },
     {
@@ -730,7 +741,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 130,
-        "y": 1140,
+        "y": 1280,
         "wires": [
             [
                 "98d1a2d0611f04fd"
@@ -749,7 +760,7 @@
         "template": "<h1>{{payload}}</h1>",
         "output": "str",
         "x": 730,
-        "y": 1140,
+        "y": 1280,
         "wires": [
             [
                 "2bedf50af56c8277"
@@ -769,7 +780,7 @@
         "finalize": "",
         "libs": [],
         "x": 410,
-        "y": 1140,
+        "y": 1280,
         "wires": [
             [
                 "21c02c241198a2e7"
@@ -795,7 +806,7 @@
         "className": "",
         "name": "Snapshot outcome notification",
         "x": 1070,
-        "y": 1140,
+        "y": 1280,
         "wires": [
             []
         ]
@@ -812,7 +823,7 @@
         "overwriteFile": "true",
         "encoding": "none",
         "x": 680,
-        "y": 1280,
+        "y": 1420,
         "wires": [
             []
         ]
@@ -830,7 +841,7 @@
         "finalize": "",
         "libs": [],
         "x": 310,
-        "y": 1280,
+        "y": 1420,
         "wires": [
             [
                 "55c2da74883ec3ea"
@@ -856,7 +867,7 @@
         "templateScope": "local",
         "className": "",
         "x": 670,
-        "y": 1360,
+        "y": 1500,
         "wires": [
             []
         ]
@@ -874,7 +885,7 @@
         "finalize": "",
         "libs": [],
         "x": 350,
-        "y": 1360,
+        "y": 1500,
         "wires": [
             [
                 "8349b6c73b5dada0"
@@ -888,24 +899,24 @@
         "name": "Mode change",
         "info": "",
         "x": 90,
-        "y": 140,
+        "y": 160,
         "wires": []
     },
     {
         "id": "0d5db63be9ae756a",
         "type": "comment",
         "z": "4be9135c52cf40f9",
-        "name": "Snapshot",
+        "name": "Snapshot tasks",
         "info": "",
-        "x": 80,
-        "y": 1040,
+        "x": 100,
+        "y": 1180,
         "wires": []
     },
     {
         "id": "21e16c87af78b7f5",
         "type": "ui-form",
         "z": "4be9135c52cf40f9",
-        "name": "",
+        "name": "Sleep time form",
         "group": "f77a3ac5bd774188",
         "label": "Set the sleep time",
         "order": 3,
@@ -949,8 +960,8 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 690,
-        "y": 720,
+        "x": 680,
+        "y": 860,
         "wires": [
             [
                 "3399d87a3d124b83"
@@ -972,7 +983,7 @@
         "expiry": "",
         "broker": "e2ad5d4094c0bc8f",
         "x": 1240,
-        "y": 720,
+        "y": 860,
         "wires": []
     },
     {
@@ -989,7 +1000,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 110,
-        "y": 960,
+        "y": 1100,
         "wires": [
             [
                 "12f7600f8a8d23e8"
@@ -1009,7 +1020,7 @@
         "finalize": "",
         "libs": [],
         "x": 350,
-        "y": 960,
+        "y": 1100,
         "wires": [
             [
                 "0d1c8752bd91b965"
@@ -1028,7 +1039,7 @@
         "template": "<h1>{{payload}}</h1>",
         "output": "str",
         "x": 640,
-        "y": 960,
+        "y": 1100,
         "wires": [
             [
                 "92713655d853847e"
@@ -1054,7 +1065,7 @@
         "className": "",
         "name": "Show notification",
         "x": 950,
-        "y": 960,
+        "y": 1100,
         "wires": [
             []
         ]
@@ -1072,7 +1083,7 @@
         "finalize": "",
         "libs": [],
         "x": 960,
-        "y": 720,
+        "y": 860,
         "wires": [
             [
                 "a7dea33381522458"
@@ -1093,7 +1104,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 120,
-        "y": 820,
+        "y": 960,
         "wires": [
             [
                 "1a692e8c24f9cf61",
@@ -1122,7 +1133,7 @@
         "to": "",
         "reg": false,
         "x": 680,
-        "y": 800,
+        "y": 940,
         "wires": [
             [
                 "4d341f3dd0c39e02"
@@ -1134,7 +1145,7 @@
         "type": "ui-text",
         "z": "4be9135c52cf40f9",
         "group": "53ec62efbb22944a",
-        "order": 5,
+        "order": 7,
         "width": 0,
         "height": 0,
         "name": "Display sleep time",
@@ -1150,7 +1161,7 @@
         "value": "payload",
         "valueType": "msg",
         "x": 1230,
-        "y": 800,
+        "y": 940,
         "wires": []
     },
     {
@@ -1166,7 +1177,7 @@
         "finalize": "",
         "libs": [],
         "x": 400,
-        "y": 760,
+        "y": 900,
         "wires": [
             [
                 "55256dcc72a97005",
@@ -1190,7 +1201,7 @@
         "repair": false,
         "outputs": 1,
         "x": 400,
-        "y": 880,
+        "y": 1020,
         "wires": [
             [
                 "c41ac010ed79571b"
@@ -1216,7 +1227,7 @@
         "className": "",
         "name": "Changed sleep time notification",
         "x": 970,
-        "y": 880,
+        "y": 1020,
         "wires": [
             []
         ]
@@ -1234,7 +1245,7 @@
         "finalize": "",
         "libs": [],
         "x": 940,
-        "y": 800,
+        "y": 940,
         "wires": [
             [
                 "fa71061a1e805d1c"
@@ -1261,7 +1272,7 @@
         "to": "",
         "reg": false,
         "x": 680,
-        "y": 880,
+        "y": 1020,
         "wires": [
             [
                 "d8095c4e16fe14b4"
@@ -1272,12 +1283,11 @@
         "id": "d1f3ccc229feb2a2",
         "type": "status",
         "z": "4be9135c52cf40f9",
-        "name": "Mqtt nodes status",
+        "name": "Mqtt broker status",
         "scope": [
-            "cf088a92fa8ffb66",
-            "7905f9ef6a46cadf"
+            "cf088a92fa8ffb66"
         ],
-        "x": 100,
+        "x": 110,
         "y": 660,
         "wires": [
             [
@@ -1289,19 +1299,20 @@
         "id": "32f9cdd1cf57a171",
         "type": "function",
         "z": "4be9135c52cf40f9",
-        "name": "Unset flow variables",
-        "func": "// Handle only \"disconnected\" status events.\nif (msg.status?.text?.includes(\"disconnected\")) {\n    const source = msg.status.source?.name;\n\n    // Update flow variables for each node.\n    if (source === \"MQTT current mode\") {\n        flow.set(\"current_mode\", undefined);\n    } \n    else if (source === \"MQTT get sleep time\") {\n        flow.set(\"sleep_time\", undefined);\n    }\n\n    // Read both variables after update.\n    const currentMode = flow.get(\"current_mode\");\n    const sleepTime = flow.get(\"sleep_time\");\n\n    // Check if both are now undefined.\n    const alreadyNotified = flow.get(\"disconnect_notified\") || false;\n\n    if (currentMode === undefined && sleepTime === undefined && !alreadyNotified) {\n        // Mark that we already sent the notification.\n        flow.set(\"disconnect_notified\", true);\n\n        // Create a new message.\n        let newMsg = {\n            payload: \"The MQTT nodes disconnected\"\n        };\n\n        return newMsg;\n    }\n}\n\n// Handle reconnect : reset flag when any reconnects.\nif (msg.status?.text?.includes(\"connected\")) {\n    flow.set(\"disconnect_notified\", false);\n}\n\nreturn null;",
+        "name": "Broker check",
+        "func": "// Retrieve last known connection state (true = connected, false = disconnected, undefined = first run)\nlet wasConnected = flow.get(\"mqtt_connected\");\n\n// Handle connection\nif (msg.status?.text?.includes(\"connected\")) {\n    if (!wasConnected || wasConnected === undefined) {\n        flow.set(\"mqtt_connected\", true);\n        flow.set(\"disconnect_notified\", false);\n        return { payload: \"connected\" };\n    }\n}\n\n// Handle disconnection\nif (msg.status?.text?.includes(\"disconnected\")) {\n    if (wasConnected || wasConnected === undefined) {\n        flow.set(\"mqtt_connected\", false);\n        flow.set(\"current_mode\", undefined);\n        flow.set(\"sleep_time\", undefined);\n        return { payload: \"disconnected\" };\n    }\n}\n\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 360,
+        "x": 330,
         "y": 660,
         "wires": [
             [
-                "d49c822b41c39379"
+                "16670b0503d804cd",
+                "a5d515adf0d3ab18"
             ]
         ]
     },
@@ -1322,8 +1333,8 @@
         "confirmText": "Confirm",
         "raw": true,
         "className": "",
-        "name": "",
-        "x": 860,
+        "name": "Broker notification",
+        "x": 1050,
         "y": 660,
         "wires": [
             []
@@ -1333,15 +1344,15 @@
         "id": "d49c822b41c39379",
         "type": "template",
         "z": "4be9135c52cf40f9",
-        "name": "Notification template",
+        "name": "Connected template",
         "field": "payload",
         "fieldType": "msg",
         "format": "handlebars",
         "syntax": "mustache",
-        "template": "<h1>{{payload}}</h1>",
+        "template": "<h1>Connected to the MQTT broker</h1>",
         "output": "str",
-        "x": 620,
-        "y": 660,
+        "x": 820,
+        "y": 620,
         "wires": [
             [
                 "c7ac7172275b61cf"
@@ -1429,7 +1440,7 @@
         "type": "function",
         "z": "4be9135c52cf40f9",
         "name": "Disconnection check",
-        "func": "if (msg.payload === \"offline\") {\n    flow.set(\"current_mode\", undefined);\n    msg.prova = \"Settato\";\n}\nreturn msg;",
+        "func": "if (msg.payload === \"offline\") {\n    flow.set(\"current_mode\", undefined);\n    flow.set(\"sleep_time\", undefined);\n}\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1535,7 +1546,7 @@
         "className": "",
         "name": "ESP32 status notification",
         "x": 1050,
-        "y": 460,
+        "y": 440,
         "wires": [
             []
         ]
@@ -1545,11 +1556,11 @@
         "type": "ui-text",
         "z": "4be9135c52cf40f9",
         "group": "53ec62efbb22944a",
-        "order": 1,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "Display ESP32 status",
-        "label": "The ESP32 is",
+        "label": "ESP32 status",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": true,
@@ -1562,6 +1573,167 @@
         "valueType": "msg",
         "x": 580,
         "y": 560,
+        "wires": []
+    },
+    {
+        "id": "16670b0503d804cd",
+        "type": "switch",
+        "z": "4be9135c52cf40f9",
+        "name": "Status routing",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "connected",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "disconnected",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 580,
+        "y": 660,
+        "wires": [
+            [
+                "d49c822b41c39379"
+            ],
+            [
+                "1b524e10350700aa"
+            ]
+        ]
+    },
+    {
+        "id": "1b524e10350700aa",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Disconnected template",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>Disconnected from the MQTT broker</h1>",
+        "output": "str",
+        "x": 820,
+        "y": 700,
+        "wires": [
+            [
+                "c7ac7172275b61cf"
+            ]
+        ]
+    },
+    {
+        "id": "a5d515adf0d3ab18",
+        "type": "ui-text",
+        "z": "4be9135c52cf40f9",
+        "group": "53ec62efbb22944a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Display broker status",
+        "label": "MQTT broker status",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": true,
+        "font": "Helvetica, sans-serif",
+        "fontSize": "30",
+        "color": "#cdab8f",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 580,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "31019c067567f714",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "ESP32 status check",
+        "info": "",
+        "x": 110,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "b40332ec7cdb69e3",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Sleep time tasks",
+        "info": "",
+        "x": 100,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "394dc4b13ec3f5a5",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Requests tasks",
+        "info": "",
+        "x": 100,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "2d6d3035236e680a",
+        "type": "ui-template",
+        "z": "4be9135c52cf40f9",
+        "group": "",
+        "page": "420aa1bdf19a1731",
+        "ui": "",
+        "name": "Stream page",
+        "order": 0,
+        "width": "0",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div style=\"width:100%; height:100%; display:flex; justify-content:center; align-items:center;\">\n    <div style=\"\n      width: 100%;\n      max-width: 500px;\n      background: #1e1e1e;\n      border-radius: 12px;\n      border: 2px solid #444;\n      box-shadow: 0 4px 10px rgba(0,0,0,0.4);\n      padding: 16px;\n      text-align: center;\n      color: white;\n    \">\n      <!-- Streaming active -->\n      <div v-if=\"isStreaming\">\n        <img :src=\"streamUrl\" width=\"100%\" style=\"border-radius:10px; border:2px solid #666;\">\n        <p style=\"color: #4CAF50; margin-top: 8px;\">Streaming from {{streamUrl}}</p>\n      </div>\n\n      <!-- Streaming not active -->\n      <div v-else style=\"display:flex; justify-content:center; align-items:center; height:200px;\">\n        <h3 style=\"margin:0; color:#ff5555;\">Streaming not active</h3>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\n  export default {\n  data() {\n    return {\n      isStreaming: false,   // Default state\n      streamUrl: null       // URL of the camera stream\n    };\n  },\n  watch: {\n    msg(newMsg) {\n      if (!newMsg || newMsg.payload === undefined) return;\n\n      const payload = String(newMsg.payload).trim();\n\n      if (payload === \"-1\" || payload === \"\") {\n        this.isStreaming = false;\n        this.streamUrl = null;\n      } else {\n        this.isStreaming = true;\n        this.streamUrl = \"http://\" + payload;\n      }\n    }\n  }\n};\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:page",
+        "className": "",
+        "x": 310,
+        "y": 1600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0fe12c9e83971562",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "Stream address",
+        "topic": "esp32/stream/address",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 1600,
+        "wires": [
+            [
+                "2d6d3035236e680a"
+            ]
+        ]
+    },
+    {
+        "id": "78e9f9eb3cd4e66d",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Streaming tasks",
+        "info": "",
+        "x": 100,
+        "y": 1560,
         "wires": []
     }
 ]
