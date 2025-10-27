@@ -358,6 +358,46 @@
         "className": ""
     },
     {
+        "id": "407c40ba984782c8",
+        "type": "sqlitedb",
+        "db": "Recognitions",
+        "mode": "RWC"
+    },
+    {
+        "id": "1fabcb527c0277b4",
+        "type": "sqlitedb",
+        "db": "recognitions",
+        "mode": "RWC"
+    },
+    {
+        "id": "2716f72f1e601d59",
+        "type": "ui-group",
+        "name": "Intrusion group left",
+        "page": "52881ec2fbf47d3a",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "b9499a68a52bdd65",
+        "type": "ui-group",
+        "name": "Intrusion group right",
+        "page": "52881ec2fbf47d3a",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
         "id": "069cd18a4d1b6b26",
         "type": "ui-template",
         "z": "4be9135c52cf40f9",
@@ -1103,7 +1143,7 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 120,
+        "x": 110,
         "y": 960,
         "wires": [
             [
@@ -1647,7 +1687,7 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 580,
+        "x": 600,
         "y": 760,
         "wires": []
     },
@@ -1735,5 +1775,768 @@
         "x": 100,
         "y": 1560,
         "wires": []
+    },
+    {
+        "id": "07e3d2c1e6f1cb6b",
+        "type": "mqtt in",
+        "z": "4be9135c52cf40f9",
+        "name": "Animal recognitions",
+        "topic": "esp32/recognition/animal",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "e2ad5d4094c0bc8f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 1760,
+        "wires": [
+            [
+                "a78cf93b9f3a3f38",
+                "d684ce526d934594"
+            ]
+        ]
+    },
+    {
+        "id": "202cc92cd12fa89a",
+        "type": "comment",
+        "z": "4be9135c52cf40f9",
+        "name": "Recognition tasks",
+        "info": "",
+        "x": 100,
+        "y": 1720,
+        "wires": []
+    },
+    {
+        "id": "ed0b104e178fbc1c",
+        "type": "sqlite",
+        "z": "4be9135c52cf40f9",
+        "mydb": "1fabcb527c0277b4",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Recognitions db",
+        "x": 1220,
+        "y": 1920,
+        "wires": [
+            [
+                "8f758415916ef418"
+            ]
+        ]
+    },
+    {
+        "id": "1574588a9a1ac6c8",
+        "type": "http in",
+        "z": "4be9135c52cf40f9",
+        "name": "Recognition server",
+        "url": "/recognition",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 110,
+        "y": 1940,
+        "wires": [
+            [
+                "b1e325c5864beaf4",
+                "111a52bcf85c6185"
+            ]
+        ]
+    },
+    {
+        "id": "661c4369831e2725",
+        "type": "http response",
+        "z": "4be9135c52cf40f9",
+        "name": "Snapshot response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 670,
+        "y": 1900,
+        "wires": []
+    },
+    {
+        "id": "b1e325c5864beaf4",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Response payload and status code",
+        "func": "// Check if I received something\nif (msg.payload) {\n    \n    // --- Success Response ---\n    // Set the status code to 201 (Created)\n    msg.statusCode = 201; \n    \n    // Set the response payload (body)\n    msg.payload = {\n        status: \"success\",\n        message: \"Image uploaded successfully!\"\n    };\n\n} else {\n    \n    // --- Error Response ---\n    // Set the status code to 400 (Bad Request)\n    msg.statusCode = 400;\n    \n    // Set the response payload (body)\n    msg.payload = {\n        status: \"error\",\n        message: \"No payload received.\"\n    };\n}\n\n// Return the modified msg, which will be sent by the 'http response' node\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1900,
+        "wires": [
+            [
+                "661c4369831e2725"
+            ]
+        ]
+    },
+    {
+        "id": "f6bee0e26cab35db",
+        "type": "file",
+        "z": "4be9135c52cf40f9",
+        "name": "Save capture to file",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 530,
+        "y": 1980,
+        "wires": [
+            [
+                "d6b131135ceddb46"
+            ]
+        ]
+    },
+    {
+        "id": "111a52bcf85c6185",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set filename",
+        "func": "let now = new Date();\n\nlet pad = n => n.toString().padStart(2, '0');\nlet timestamp = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;\n\nmsg.filename = `recognition/${timestamp}.jpg`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 1980,
+        "wires": [
+            [
+                "f6bee0e26cab35db"
+            ]
+        ]
+    },
+    {
+        "id": "a78cf93b9f3a3f38",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Message to db request",
+        "func": "// Get the data from the MQTT message\nconst id = msg.payload.id;\nconst animal = msg.payload.animal;\n\n// Stop the flow if data is missing\nif (!id) {\n    node.error(\"Missing id in MQTT payload\", msg);\n    return null;\n}\n\n// UPSERT query for animal, preserves image_path if already set\nmsg.topic = `\nINSERT INTO recognitions (id, animal, image_path)\nVALUES ($val1, $val2, NULL)\nON CONFLICT(id)\nDO UPDATE SET\n    animal = COALESCE(excluded.animal, recognitions.animal),\n    image_path = recognitions.image_path,\n    timestamp = CURRENT_TIMESTAMP;\n`;\n\n// The sqlite node expects the parameters as an array\nmsg.payload = [id, animal];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1820,
+        "wires": [
+            [
+                "ed0b104e178fbc1c"
+            ]
+        ]
+    },
+    {
+        "id": "d6b131135ceddb46",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Capture to db request",
+        "func": "// Get the data from the HTTP request\nconst id = msg.req.headers[\"x-detection-id\"];\nconst image_path = msg.filename; \n\nif (!id || !image_path) {\n    node.error(\"Missing id or image_path in HTTP request\", msg);\n    return null;\n}\n\n// UPSERT query for image_path, preserves animal if already set\nmsg.topic = `\nINSERT INTO recognitions (id, animal, image_path)\nVALUES ($val1, NULL, $val2)\nON CONFLICT(id)\nDO UPDATE SET\n    animal = recognitions.animal,\n    image_path = COALESCE(excluded.image_path, recognitions.image_path),\n    timestamp = CURRENT_TIMESTAMP;\n`;\n\nmsg.payload = [id, image_path];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 1980,
+        "wires": [
+            [
+                "ed0b104e178fbc1c"
+            ]
+        ]
+    },
+    {
+        "id": "c2eaa8ead5c59d2e",
+        "type": "sqlite",
+        "z": "4be9135c52cf40f9",
+        "mydb": "1fabcb527c0277b4",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Recognitions db",
+        "x": 400,
+        "y": 2140,
+        "wires": [
+            [
+                "9731f61016681c94"
+            ]
+        ]
+    },
+    {
+        "id": "8f758415916ef418",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Select last recognition",
+        "func": "msg.topic = `\n    SELECT * \n    FROM recognitions \n    ORDER BY timestamp DESC \n    LIMIT 1\n`;\nmsg.payload = [];  // No parameters needed\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "let msg = {};\nmsg.topic = `\n    SELECT * \n    FROM recognitions \n    ORDER BY timestamp DESC \n    LIMIT 1\n`;\nmsg.payload = [];  // No parameters needed\nnode.send(msg);",
+        "finalize": "",
+        "libs": [],
+        "x": 160,
+        "y": 2140,
+        "wires": [
+            [
+                "c2eaa8ead5c59d2e"
+            ]
+        ]
+    },
+    {
+        "id": "d684ce526d934594",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Set notification payload",
+        "func": "switch (msg.payload.animal) {\ncase \"Kiki\":\nmsg.payload = \"Kiki was captured by the ESP32\";\nbreak;\n\ncase \"Rei\":\nmsg.payload = \"Rei was captured by the ESP32\";\nbreak;\n\ndefault:\nmsg.payload = `Unknown response: ${msg.payload.status}`;\nbreak;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1700,
+        "wires": [
+            [
+                "9e6cd9f0a77b79c6"
+            ]
+        ]
+    },
+    {
+        "id": "9e6cd9f0a77b79c6",
+        "type": "template",
+        "z": "4be9135c52cf40f9",
+        "name": "Animal recognition notification",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h1>{{payload}}</h1>",
+        "output": "str",
+        "x": 670,
+        "y": 1700,
+        "wires": [
+            [
+                "95d612ceb14a3f1b"
+            ]
+        ]
+    },
+    {
+        "id": "95d612ceb14a3f1b",
+        "type": "ui-notification",
+        "z": "4be9135c52cf40f9",
+        "ui": "b83fc0abd902889f",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": true,
+        "className": "",
+        "name": "Animal recognition notification",
+        "x": 990,
+        "y": 1700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9731f61016681c94",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Array to JSON",
+        "func": "msg.payload = msg.payload[0]; // take first row\nmsg.filename = msg.payload.image_path; // File In node will use this\nmsg.meta = {                           // Preserve your metadata\n    id: msg.payload.id,\n    animal: msg.payload.animal,\n    timestamp: msg.payload.timestamp\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 2140,
+        "wires": [
+            [
+                "26b8382c08833939"
+            ]
+        ]
+    },
+    {
+        "id": "c404e59200a74c89",
+        "type": "file in",
+        "z": "4be9135c52cf40f9",
+        "name": "Load image",
+        "filename": "payload.image_path",
+        "filenameType": "msg",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 970,
+        "y": 2080,
+        "wires": [
+            [
+                "44b6799fa1b65a58"
+            ]
+        ]
+    },
+    {
+        "id": "44b6799fa1b65a58",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Restore payload fields",
+        "func": "let imagePath = null;\n\nif (Buffer.isBuffer(msg.payload) && msg.payload.length > 0) {\n    const mime = \"image/jpeg\";\n    const imageBase64 = msg.payload.toString(\"base64\");\n    imagePath = `data:${mime};base64,${imageBase64}`;\n}\n\nmsg.payload = {\n    id: msg.meta.id,\n    animal: msg.meta.animal,\n    timestamp: msg.meta.timestamp,\n    image_path: imagePath\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 2140,
+        "wires": [
+            [
+                "cae0194908dc86d8"
+            ]
+        ]
+    },
+    {
+        "id": "cae0194908dc86d8",
+        "type": "ui-template",
+        "z": "4be9135c52cf40f9",
+        "group": "b9499a68a52bdd65",
+        "page": "",
+        "ui": "",
+        "name": "Last capture template",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<style>\n    /* ====== Last Capture Card ====== */\n    .last-capture-container {\n        width: 100%;\n        max-width: 650px;\n        margin: 40px auto;\n        padding: 30px;\n        border-radius: 14px;\n        background: var(--card-bg);\n        box-shadow: 0 0 20px var(--card-shadow);\n        border: 1px solid var(--card-border);\n        backdrop-filter: blur(6px);\n        text-align: center;\n        color: var(--text-color);\n        transition: transform 0.3s ease, box-shadow 0.3s ease;\n        position: relative;\n        overflow: hidden;\n    }\n\n    .last-capture-container:hover {\n        transform: translateY(-4px);\n        box-shadow: 0 0 25px var(--accent-glow);\n    }\n\n    .last-capture-title {\n        font-size: 1.8em;\n        margin-bottom: 12px;\n        color: var(--accent);\n        text-shadow: 0 0 10px var(--accent-glow);\n    }\n\n    .last-capture-meta {\n        font-size: 1em;\n        color: var(--subtext);\n        margin-bottom: 20px;\n    }\n\n    .last-capture-image {\n        width: 100%;\n        max-width: 500px;\n        border-radius: 10px;\n        border: 1px solid var(--card-border);\n        box-shadow: 0 0 15px var(--card-shadow);\n        transition: transform 0.3s ease, box-shadow 0.3s ease;\n    }\n\n    .last-capture-image:hover {\n        transform: scale(1.02);\n        box-shadow: 0 0 20px var(--accent-shadow);\n    }\n\n    .no-image {\n        font-size: 1em;\n        color: var(--subtext);\n        font-style: italic;\n        margin-top: 20px;\n    }\n</style>\n\n<div class=\"last-capture-container\">\n    <h2 class=\"last-capture-title\"> Last Detection</h2>\n    <div class=\"last-capture-meta\">\n        <strong>Animal:</strong> {{ msg.payload.animal || \"Unknown\" }}<br>\n        <strong>Time:</strong> {{ msg.payload.timestamp || \"No timestamp\" }}\n    </div>\n\n    <div v-if=\"msg.payload.image_path\">\n        <img :src=\"msg.payload.image_path\" alt=\"Last capture\" class=\"last-capture-image\">\n    </div>\n    <div v-else class=\"no-image\">\n        No image available\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1280,
+        "y": 2240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "49de4920d6e6e89c",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Year-month query",
+        "func": "let dateStr = flow.get(\"query_date\").date;\nif (!dateStr) {\n    node.error(\"No date set in flow context\", msg);\n    return null;\n}\nconst [year, month] = dateStr.split('-');\nconst yearMonth = `${year}-${month}`;\nlet animal = flow.get(\"animal\");\n\nmsg.topic = `\nSELECT \n    CASE strftime('%w', timestamp)\n        WHEN '0' THEN 'Sunday'\n        WHEN '1' THEN 'Monday'\n        WHEN '2' THEN 'Tuesday'\n        WHEN '3' THEN 'Wednesday'\n        WHEN '4' THEN 'Thursday'\n        WHEN '5' THEN 'Friday'\n        WHEN '6' THEN 'Saturday'\n    END AS day_of_week,\n    COUNT(*) AS detections\nFROM recognitions\nWHERE strftime('%Y-%m', timestamp) = $val1\n  AND animal = $val2\nGROUP BY day_of_week\nORDER BY strftime('%w', timestamp);\n`;\n\nmsg.payload = [yearMonth, animal];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 2380,
+        "wires": [
+            [
+                "ae83867996e1b26d"
+            ]
+        ]
+    },
+    {
+        "id": "ae83867996e1b26d",
+        "type": "sqlite",
+        "z": "4be9135c52cf40f9",
+        "mydb": "1fabcb527c0277b4",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 790,
+        "y": 2420,
+        "wires": [
+            [
+                "0dbebf887bba5dc7"
+            ]
+        ]
+    },
+    {
+        "id": "0dbebf887bba5dc7",
+        "type": "ui-chart",
+        "z": "4be9135c52cf40f9",
+        "group": "2716f72f1e601d59",
+        "name": "Intrusions chart",
+        "label": "Detected intrusions",
+        "order": 1,
+        "chartType": "bar",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "Days of the week",
+        "xAxisProperty": "day_of_week",
+        "xAxisPropertyType": "property",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Number of intrusions",
+        "yAxisProperty": "detections",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1000,
+        "y": 2420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1191e5e307492603",
+        "type": "ui-form",
+        "z": "4be9135c52cf40f9",
+        "name": "Date selection",
+        "group": "2716f72f1e601d59",
+        "label": "",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Intrusion date",
+                "key": "date",
+                "type": "date",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "date": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 120,
+        "y": 2600,
+        "wires": [
+            [
+                "78b7b361c3bf2f7d"
+            ]
+        ]
+    },
+    {
+        "id": "20fd94193adb1a07",
+        "type": "function",
+        "z": "4be9135c52cf40f9",
+        "name": "Year-month-day query",
+        "func": "const selectedDate = flow.get(\"query_date\").date;\nconst selectedAnimal = flow.get(\"animal\");\n\nif (!selectedDate || !selectedAnimal) {\n    node.error(\"Missing date or animal in payload\", msg);\n    return null;\n}\n\nmsg.topic = `\nSELECT \n    CASE strftime('%w', timestamp)\n        WHEN '0' THEN 'Sunday'\n        WHEN '1' THEN 'Monday'\n        WHEN '2' THEN 'Tuesday'\n        WHEN '3' THEN 'Wednesday'\n        WHEN '4' THEN 'Thursday'\n        WHEN '5' THEN 'Friday'\n        WHEN '6' THEN 'Saturday'\n    END AS day_of_week,\n    COUNT(*) AS detections\nFROM recognitions\nWHERE date(timestamp) = $val1 AND animal = $val2\nGROUP BY day_of_week;\n`;\n\nmsg.payload = [selectedDate, selectedAnimal];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 2500,
+        "wires": [
+            [
+                "ae83867996e1b26d"
+            ]
+        ]
+    },
+    {
+        "id": "03e7c620a80efbfd",
+        "type": "ui-radio-group",
+        "z": "4be9135c52cf40f9",
+        "group": "2716f72f1e601d59",
+        "name": "Animal selection",
+        "label": "Select the animal:",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "columns": "2",
+        "passthru": false,
+        "options": [
+            {
+                "label": "Kiki",
+                "value": "Kiki",
+                "type": "str"
+            },
+            {
+                "label": "Rei",
+                "value": "Rei",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 120,
+        "y": 2660,
+        "wires": [
+            [
+                "d82bd946b2bd0dca"
+            ]
+        ]
+    },
+    {
+        "id": "1cd6f57e0ffb32e5",
+        "type": "ui-button",
+        "z": "4be9135c52cf40f9",
+        "group": "2716f72f1e601d59",
+        "name": "",
+        "label": "Show results",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 110,
+        "y": 2440,
+        "wires": [
+            [
+                "8fa8bf789712cac2"
+            ]
+        ]
+    },
+    {
+        "id": "d82bd946b2bd0dca",
+        "type": "change",
+        "z": "4be9135c52cf40f9",
+        "name": "Set flow animal",
+        "rules": [
+            {
+                "t": "set",
+                "p": "animal",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 2660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bf9359748dacb2bd",
+        "type": "ui-switch",
+        "z": "4be9135c52cf40f9",
+        "name": "",
+        "label": "Only month",
+        "group": "2716f72f1e601d59",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-left",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 110,
+        "y": 2720,
+        "wires": [
+            [
+                "31a501e7ab0aa5c5"
+            ]
+        ]
+    },
+    {
+        "id": "31a501e7ab0aa5c5",
+        "type": "change",
+        "z": "4be9135c52cf40f9",
+        "name": "Set flow only_month",
+        "rules": [
+            {
+                "t": "set",
+                "p": "only_month",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 2720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "78b7b361c3bf2f7d",
+        "type": "change",
+        "z": "4be9135c52cf40f9",
+        "name": "Set flow query_date variable",
+        "rules": [
+            {
+                "t": "set",
+                "p": "query_date",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 380,
+        "y": 2600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8fa8bf789712cac2",
+        "type": "switch",
+        "z": "4be9135c52cf40f9",
+        "name": "Query routing",
+        "property": "only_month",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 320,
+        "y": 2440,
+        "wires": [
+            [
+                "49de4920d6e6e89c"
+            ],
+            [
+                "20fd94193adb1a07"
+            ]
+        ]
+    },
+    {
+        "id": "26b8382c08833939",
+        "type": "switch",
+        "z": "4be9135c52cf40f9",
+        "name": "",
+        "property": "filename",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "nnull"
+            },
+            {
+                "t": "null"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 810,
+        "y": 2140,
+        "wires": [
+            [
+                "c404e59200a74c89"
+            ],
+            [
+                "44b6799fa1b65a58"
+            ]
+        ]
     }
 ]
